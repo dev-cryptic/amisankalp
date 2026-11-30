@@ -711,7 +711,7 @@ function index() {
             arrowColor="bg-brand-green"
             backgroundImage="/images/homepage/tree-plantation-card.jpeg"
             gradient="from-brand-green/95 via-brand-green/65"
-            href="/programmes/grassroots-development"
+            href="/programmes/tree-plantation"
           />
         </div>
       </div>

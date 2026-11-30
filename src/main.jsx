@@ -22,6 +22,7 @@ import ResourceCenter from "./pages/ResourceCenter";
 import Impact from "./pages/Impact";
 import Volunteer from "./pages/Volunteer";
 import Donate from "./pages/Donate.jsx";
+import CampaignDonateButton from "./pages/CampaignDonationButton.jsx";
 
 
 const router = createBrowserRouter(
@@ -88,6 +89,7 @@ const router = createBrowserRouter(
       />
 
       <Route path="/donate" element={<Donate />} />
+      <Route path="/CampaignDonation" element={<CampaignDonateButton />} />
 
     </Route>
 
