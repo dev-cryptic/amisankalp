@@ -177,52 +177,42 @@ function Volunteer() {
     }, 50);
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
 
-    const fullName = `${formData.firstName} ${formData.lastName}`.trim();
+    const payload = {
+      firstName: formData.firstName,
+      lastName: formData.lastName,
+      fullName: `${formData.firstName} ${formData.lastName}`.trim(),
+      mobile: formData.mobile,
+      email: formData.email,
+      location: formData.location,
+      pinCode: formData.pinCode,
+      interestedRole: selectedRole || "Not selected",
+      whatsappPermission: formData.whatsappPermission ? "Yes" : "No",
+      emailPermission: formData.emailPermission ? "Yes" : "No",
+    };
 
-    const message = `
-New Volunteer Registration
+    try {
+      const response = await fetch("https://formspree.io/f/mzerlgly", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify(payload),
+      });
 
-Name: ${fullName}
-Mobile: ${formData.mobile}
-Email: ${formData.email}
-Location: ${formData.location}
-PIN Code: ${formData.pinCode}
-Interested Role: ${selectedRole || "Not selected"}
-
-WhatsApp Permission: ${
-      formData.whatsappPermission ? "Yes" : "No"
+      if (response.ok) {
+        setFormSubmitted(true);
+      } else {
+        alert("Registration failed. Please try again.");
+      }
+    } catch (error) {
+      console.error("Form submission error:", error);
+      alert("Something went wrong. Please try again.");
     }
-Email Permission: ${formData.emailPermission ? "Yes" : "No"}
-    `.trim();
-
-    const encodedMessage = encodeURIComponent(message);
-
-    if (
-      formData.whatsappPermission &&
-      WHATSAPP_NUMBER !== "YOUR_WHATSAPP_NUMBER"
-    ) {
-      window.open(
-        `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`,
-        "_blank",
-        "noopener,noreferrer"
-      );
-    }
-
-    if (
-      formData.emailPermission &&
-      ORGANIZATION_EMAIL !== "YOUR_ORGANIZATION_EMAIL"
-    ) {
-      window.location.href = `mailto:${ORGANIZATION_EMAIL}?subject=${encodeURIComponent(
-        "New Volunteer Registration"
-      )}&body=${encodedMessage}`;
-    }
-
-    setFormSubmitted(true);
   };
-
   return (
     <main className="w-full bg-white">
       {/* Hero Banner */}
@@ -230,7 +220,7 @@ Email Permission: ${formData.emailPermission ? "Yes" : "No"}
         eyebrow=""
         title="Your Time Can Create Lasting Change"
         subtitle=""
-       description="Join our volunteer community"
+        description="Join our volunteer community"
         badge="Become a Volunteer"
         badgeIcon={<HeartHandshake size={14} />}
         image="/images/volunteer/volunteer.jpeg"
@@ -899,35 +889,59 @@ Email Permission: ${formData.emailPermission ? "Yes" : "No"}
 
                 <button
                   type="submit"
-                  className="
-                    inline-flex
-                    w-full
-                    items-center
-                    justify-center
-                    gap-2
-                    rounded-full
-                    bg-brand-orange
-                    px-6
-                    py-3.5
-                    text-sm
-                    font-bold
-                    text-white
-                    transition-all
-                    duration-300
-                    hover:bg-brand-orange-light
-                    hover:gap-3
-                    sm:w-auto
-                  "
+                  disabled={formSubmitted}
+                  className={`
+    inline-flex
+    w-full
+    items-center
+    justify-center
+    gap-2
+    rounded-full
+    px-6
+    py-3.5
+    text-sm
+    font-bold
+    text-white
+    transition-all
+    duration-300
+    sm:w-auto
+    ${formSubmitted
+                      ? "bg-brand-green cursor-not-allowed"
+                      : "bg-brand-orange hover:bg-brand-orange-light hover:gap-3"
+                    }
+  `}
                 >
-                  Submit Registration
-                  <ArrowRight size={17} />
+                  {formSubmitted ? (
+                    <>
+                      Registration Submitted
+                      <span>✓</span>
+                    </>
+                  ) : (
+                    <>
+                      Submit Registration
+                      <ArrowRight size={17} />
+                    </>
+                  )}
                 </button>
 
                 {formSubmitted && (
-                  <div className="rounded-xl border border-brand-green/20 bg-brand-green/10 px-4 py-4 text-sm leading-6 text-brand-green">
-                    Your registration details have been prepared. If WhatsApp
-                    or email permission was selected, the respective
-                    communication window has been opened.
+                  <div className="mt-6 rounded-2xl border border-brand-green/30 bg-brand-green/10 p-5">
+                    <div className="flex items-start gap-3">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-green text-white">
+                        ✓
+                      </div>
+
+                      <div>
+                        <h4 className="font-bold text-brand-green">
+                          Registration Submitted Successfully!
+                        </h4>
+
+                        <p className="mt-1 text-sm leading-6 text-slate-600">
+                          Thank you for joining Amisankalp. Your volunteer registration
+                          has been received. Our team will contact you soon.
+                        </p>
+                      </div>
+                    </div>
                   </div>
                 )}
               </form>
