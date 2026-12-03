@@ -951,9 +951,16 @@ title="About Us"
       <LeaderCard
         name="Aashish Hooda"
         // role="Chief Program Officer"
-        image="/images/leadership/aashish.jpg"
+        image="/images/about-us/leadership/Ashish.jpeg"
         linkedin="https://www.linkedin.com/in/ashish-hooda-b88265229/"
         email="mailto:hoodaashish84@gmail.com"
+      />
+      <LeaderCard
+        name="Esha"
+        // role="Chief Program Officer"
+        image="/images/about-us/leadership/Esha.jpeg"
+        linkedin="https://www.linkedin.com/"
+        email="mailto:"
       />
 
     </div>
