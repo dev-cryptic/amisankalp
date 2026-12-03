@@ -20,6 +20,7 @@ import ImpactStories from "../../components/ImpactStories";
 import SupportCause from "../../components/SupportCause";
 import TopContributors from '../../components/TopContributors'
 import Loader from '../../components/Loader';
+import WhatsAppWidget from '../../components/WhatsAppWidget/WhatsAppWidget';
 function index() {
   const [loading, setLoading] = useState(true);
 
@@ -749,6 +750,8 @@ function index() {
 
 
       <SupportCause />
+
+      <WhatsAppWidget />
 
     </>
   )
