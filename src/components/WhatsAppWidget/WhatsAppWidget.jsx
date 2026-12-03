@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { X, Send } from "lucide-react";
 
 // Country code + number, digits only (India example: 919876543210). Set VITE_WHATSAPP_NUMBER in .env
-const NUMBER = (import.meta.env.VITE_WHATSAPP_NUMBER || "8571990545").replace(/\D/g, "");
+const NUMBER = (import.meta.env.VITE_WHATSAPP_NUMBER || "+918571990545").replace(/\D/g, "");
 const DEFAULT_MSG = "Hello AmiSankalp Social Foundation, I would like to know more.";
 
 function WhatsAppIcon({ size = 28 }) {
